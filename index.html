@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP FHIR - Interface Complète</title>
+    <style>
+        body { font-family: 'Helvetica Neue', sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
+        .container { max-width: 900px; margin: auto; }
+        .card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; shadow: 0 2px 4px rgba(0,0,0,0.1); border-left: 5px solid #007aff; }
+        h2 { color: #007aff; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #007aff; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.8; }
+        .delete-btn { background: #ff3b30; }
+        .update-btn { background: #ff9500; }
+        .error-btn { background: #5856d6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard FHIR Interopérable</h1>
+
+        <!-- IMAGE 2 : CRÉATION PATIENT -->
+        <div class="card">
+            <h2>Étape 1 : Créer un Patient</h2>
+            <form action="/create_patient" method="POST">
+                <input type="text" name="nom" placeholder="Nom (ex: Martin)" required>
+                <input type="text" name="prenom" placeholder="Prénom (ex: Sophie)" required>
+                <input type="text" name="genre" placeholder="Genre (female/male)" required>
+                <input type="date" name="naissance" required>
+                <button type="submit">Créer le Patient</button>
+            </form>
+        </div>
+
+        <!-- IMAGE 3 & 4 : OBSERVATION & MISE À JOUR -->
+        <div class="card" style="border-left-color: #ff9500;">
+            <h2>Étape 2 : Créer / Modifier Observation</h2>
+            <form action="/create_observation" method="POST">
+                <input type="text" name="patient_id" placeholder="ID du Patient" required>
+                <input type="number" name="valeur" placeholder="Valeur BPM (ex: 72)" required>
+                <button type="submit">Créer l'Observation</button>
+            </form>
+            <hr>
+            <form action="/update_observation" method="POST">
+                <input type="text" name="obs_id" placeholder="ID de l'Observation à modifier" required>
+                <input type="number" name="nouvelle_valeur" placeholder="Nouveau BPM (ex: 85)" required>
+                <button type="submit" class="update-btn">Mettre à jour (PUT)</button>
+            </form>
+        </div>
+
+        <!-- IMAGE 5 & 6 : LECTURE & SUPPRESSION -->
+        <div class="card" style="border-left-color: #ff3b30;">
+            <h2>Étape 3 : Lecture & Suppression</h2>
+            <form action="/get_resource" method="GET">
+                <input type="text" name="id" placeholder="ID à lire" required>
+                <select name="type"><option value="Patient">Patient</option><option value="Observation">Observation</option></select>
+                <button type="submit" style="background: #34c759;">Lire les données (GET)</button>
+            </form>
+            <hr>
+            <form action="/delete_resource" method="POST">
+                <input type="text" name="id" placeholder="ID à supprimer" required>
+                <button type="submit" class="delete-btn">Supprimer l'Observation (DELETE)</button>
+            </form>
+        </div>
+
+        <!-- IMAGE 7 : TESTS D'ERREURS -->
+        <div class="card" style="border-left-color: #5856d6;">
+            <h2>Étape 4 : Tests de Sécurité (Erreurs)</h2>
+            <p>Simuler les erreurs 400 (manquant) et 404 (inexistant).</p>
+            <div style="display: flex; gap: 10px;">
+                <form action="/test_400" method="GET"><button type="submit" class="error-btn">Test Erreur 400</button></form>
+                <form action="/test_404" method="GET"><button type="submit" class="error-btn">Test Erreur 404</button></form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
